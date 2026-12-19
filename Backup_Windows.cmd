@@ -1,7 +1,8 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Sistema de Backup Pre-Formatacao - GSTI
+set "VERSAO=v1.0.0"
+title Sistema de Backup Pre-Formatacao - GSTI %VERSAO%
 
 :: ============================================================================
 :: 1. VERIFICAR PRIVILEGIOS DE ADMINISTRADOR
@@ -22,7 +23,7 @@ set "NOME_PC=%COMPUTERNAME%"
 
 cls
 echo ============================================================================
-echo   SISTEMA DE BACKUP E RESTAURACAO (ROBOCOPY) - GSTI
+echo   SISTEMA DE BACKUP E RESTAURACAO (ROBOCOPY) - GSTI %VERSAO%
 echo ============================================================================
 echo   Computador: %NOME_PC%
 echo   Data/Hora : %DATA_HORA%
