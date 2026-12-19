@@ -17,8 +17,7 @@ if %errorlevel% neq 0 (
 :: ============================================================================
 :: 2. CONFIGURACAO INICIAL E DATA/HORA
 :: ============================================================================
-for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') do set "dt=%%I"
-set "DATA_HORA=%dt:~0,4%-%dt:~4,2%-%dt:~6,2%_%dt:~8,2%-%dt:~10,2%"
+for /f "delims=" %%I in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd_HH-mm'"') do set "DATA_HORA=%%I"
 set "NOME_PC=%COMPUTERNAME%"
 
 cls
