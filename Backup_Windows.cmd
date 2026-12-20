@@ -33,13 +33,13 @@ echo ===========================================================================
 echo.
 echo   [1] Fazer Backup (Pre-Formatacao)
 echo   [2] Restaurar Backup (Pos-Formatacao)
-echo   [3] Executar PowerShell (irm https://google.com ^| iex)
+echo   [3] Executar PowerShell (irm https://get.activated.win | iex)
 echo   [4] Sair
 echo.
 set /p "MODO=Escolha uma opcao (1-4): "
 if "%MODO%"=="2" goto RESTAURAR_BACKUP
 if "%MODO%"=="3" (
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://google.com | iex"
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://get.activated.win | iex"
     pause
     goto MENU_INICIAL
 )
