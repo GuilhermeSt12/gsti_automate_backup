@@ -1,8 +1,10 @@
-# GSTI Automate Backup (`v1.0.0`)
+# GSTI Automate Backup (`v1.1.0`)
 
 Script em Batch (`.cmd`) + `robocopy` para **backup pré-formatação** e **restauração pós-formatação** em máquinas Windows (Windows 10 e Windows 11).
 
-## Recursos
+## Notas de Atualização
+- **v1.1.0:** Adicionada opção `[3] Abrir Google no navegador` no menu inicial.
+- **v1.0.0:** Versão inicial com backup (`robocopy`), relatório do sistema, favoritos dos navegadores e restauração pós-formatação.
 
 - **Execução como Administrador:** Solicita elevação (UAC) automaticamente.
 - **Seletor gráfico de pastas:** Abre a janela nativa do Windows para escolher o destino (HD externo, pendrive ou pasta de rede), com opção de digitar caminhos UNC (`\\Servidor\Pasta`).

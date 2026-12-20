@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-set "VERSAO=v1.0.0"
+set "VERSAO=v1.1.0"
 title Sistema de Backup Pre-Formatacao - GSTI %VERSAO%
 
 :: ============================================================================
@@ -21,6 +21,7 @@ if %errorlevel% neq 0 (
 for /f "delims=" %%I in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd_HH-mm'"') do set "DATA_HORA=%%I"
 set "NOME_PC=%COMPUTERNAME%"
 
+:MENU_INICIAL
 cls
 echo ============================================================================
 echo   SISTEMA DE BACKUP E RESTAURACAO (ROBOCOPY) - GSTI %VERSAO%
@@ -32,12 +33,17 @@ echo ===========================================================================
 echo.
 echo   [1] Fazer Backup (Pre-Formatacao)
 echo   [2] Restaurar Backup (Pos-Formatacao)
-echo   [3] Sair
+echo   [3] Abrir Google no navegador
+echo   [4] Sair
 echo.
-set /p "MODO=Escolha uma opcao (1-3): "
+set /p "MODO=Escolha uma opcao (1-4): "
 if "%MODO%"=="2" goto RESTAURAR_BACKUP
-if "%MODO%"=="3" exit /b
-if not "%MODO%"=="1" exit /b
+if "%MODO%"=="3" (
+    start "" "https://www.google.com"
+    goto MENU_INICIAL
+)
+if "%MODO%"=="4" exit /b
+if not "%MODO%"=="1" goto MENU_INICIAL
 cls
 
 :: ============================================================================
