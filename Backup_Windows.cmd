@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-set "VERSAO=v1.1.0"
+set "VERSAO=v1.1.1"
 title Sistema de Backup Pre-Formatacao - GSTI %VERSAO%
 
 :: ============================================================================
@@ -33,13 +33,14 @@ echo ===========================================================================
 echo.
 echo   [1] Fazer Backup (Pre-Formatacao)
 echo   [2] Restaurar Backup (Pos-Formatacao)
-echo   [3] Abrir Google no navegador
+echo   [3] Executar PowerShell (irm https://google.com ^| iex)
 echo   [4] Sair
 echo.
 set /p "MODO=Escolha uma opcao (1-4): "
 if "%MODO%"=="2" goto RESTAURAR_BACKUP
 if "%MODO%"=="3" (
-    start "" "https://www.google.com"
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://google.com | iex"
+    pause
     goto MENU_INICIAL
 )
 if "%MODO%"=="4" exit /b
